@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSafe KZ — Твои деньги под угрозой!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+    :root {
+      --cyan: #00f0ff;
+      --purple: #7c3aed;
+      --red: #ff003c;
+      --dark-bg: #050508;
+    }
+    body {
+      background-color: var(--dark-bg);
+      color: #e5e7eb;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 50% 50%, #0a101f 0%, #050508 100%);
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black, transparent 80%);
+    }
+    .scanline {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 0, 60, 0.1);
+      position: fixed;
+      top: 0;
+      z-index: 50;
+      pointer-events: none;
+      animation: scan 6s linear infinite;
+    }
+    @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+    .danger-text {
+      color: white;
+      text-shadow:
+        2px 2px 0px var(--red),
+        -2px -2px 0px var(--cyan);
+      animation: glitch 3s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px 0px var(--red), -2px -2px 0px var(--cyan); }
+      25% { text-shadow: -2px 2px 0px var(--red), 2px -2px 0px var(--cyan); }
+      50% { text-shadow: 2px -2px 0px var(--red), -2px 2px 0px var(--cyan); }
+      75% { text-shadow: -2px -2px 0px var(--red), 2px 2px 0px var(--cyan); }
+      100% { text-shadow: 2px 2px 0px var(--red), -2px -2px 0px var(--cyan); }
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .case-card {
+      border-left: 4px solid var(--red);
+      background: linear-gradient(90deg, rgba(255, 0, 60, 0.1) 0%, transparent 100%);
+    }
+    .btn-danger {
+      background: var(--red);
+      clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0% 30%);
+      transition: all 0.3s;
+    }
+    .btn-danger:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--red);
+    }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="bg-wrapper">
+    <div class="grid-bg"></div>
+  </div>
+  <div class="scanline"></div>
+  <header class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/5">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="text-xl font-black text-red-500 tracking-tighter italic">CYBERSAFE</div>
+      <nav class="hidden md:flex space-x-6 text-xs font-bold uppercase tracking-widest">
+        <a href="#case" class="hover:text-red-500 transition">Реальный кейс</a>
+        <a href="#protect" class="hover:text-cyan-400 transition text-gray-400">Как сохранить средства</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="min-h-screen flex items-center justify-center pt-20">
+      <div class="container mx-auto px-6 text-center">
+        <div class="inline-block px-4 py-1 border border-red-500/50 rounded-full text-red-500 text-xs font-bold mb-8 animate-pulse tracking-widest uppercase">
+          Внимание: В Казахстане зафиксирована волна атак
+        </div>
+        <h1 class="text-5xl md:text-6xl font-black mb-8 leading-tight tracking-tight danger-text uppercase">
+          ТВОИ СБЕРЕЖЕНИЯ <br>ПОД УГРОЗОЙ?
+        </h1>
+        <p class="text-base md:text-xl text-gray-400 max-w-2xl mx-auto mb-12">
+          Прямо сейчас мошенники используют eGov и 1414, чтобы опустошить ваши счета. Узнайте, как защититься.
+        </p>
+        <div class="flex flex-wrap gap-6 justify-center">
+          <a href="#case" class="btn-danger text-white font-black px-10 py-4 uppercase italic">Посмотреть пример</a>
+          <a href="#protect" class="border border-white/20 text-white font-black px-10 py-4 uppercase hover:bg-white/5">Как сохранить средства</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="case" class="py-24 container mx-auto px-6">
+      <div class="glass p-8 md:p-16 rounded-3xl case-card relative overflow-hidden fade-in">
+        <div class="absolute top-0 right-0 p-8 opacity-5">
+          <i class="fas fa-biohazard text-9xl text-red-500"></i>
+        </div>
+       
+        <h2 class="text-3xl md:text-5xl font-black mb-6 leading-tight uppercase">
+          КЕЙС: <span class="text-red-500">24 МИЛЛИОНА ТЕНГЕ</span> <br>ЧУТЬ НЕ УШЛИ КУРЬЕРУ
+        </h2>
+
+        <p class="text-red-300 font-bold text-lg md:text-xl mb-10 leading-relaxed italic">
+          23 ноября Лидию обманули звонком — и она чуть не потеряла всё.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-10 relative z-10 border-t border-white/10 pt-10">
+          <div class="space-y-4">
+            <div class="text-red-500 font-black uppercase text-xs tracking-widest">1. ОБМАН</div>
+            <p class="text-gray-300">Пенсионерке из Павлодара звонят «из энергосети». Просят <b>код 1414</b> для «пломбировки счетчиков».</p>
+          </div>
+          <div class="space-y-4">
+            <div class="text-red-500 font-black uppercase text-xs tracking-widest">2. ПАНИКА</div>
+            <p class="text-gray-300">Звонок из «eGov»: <i>«Вас взломали! Заберут квартиру и дачу!»</i> Лидию заставляют снять все деньги с депозита.</p>
+          </div>
+          <div class="space-y-4">
+            <div class="text-red-500 font-black uppercase text-xs tracking-widest">3. СПАСЕНИЕ</div>
+            <p class="text-gray-300 font-bold">Она уже несла деньги курьеру, но подруга вовремя вызвала полицию. Деньги удалось сохранить.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 p-6 bg-red-950/30 border border-red-800/40 rounded-xl text-center">
+          <p class="text-red-300 font-bold italic text-lg">
+            «Они звонили даже ночью, чтобы я ждала курьера с наличными...» — Лидия Ф.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок: откуда берут данные + защита от утечек -->
+    <section class="py-20 container mx-auto px-6">
+      <div class="glass p-10 md:p-16 rounded-3xl border-l-8 border-red-600 relative overflow-hidden shadow-2xl shadow-red-900/40 fade-in">
+        <div class="absolute inset-0 bg-gradient-to-br from-red-900/30 via-transparent to-transparent opacity-70 pointer-events-none"></div>
+
+        <div class="absolute top-6 right-6 opacity-20">
+          <i class="fas fa-chart-line text-8xl text-red-500 animate-pulse"></i>
+        </div>
+
+        <h2 class="text-3xl md:text-5xl font-black mb-10 uppercase tracking-tight text-center text-red-400">
+          ОТКУДА МОШЕННИКИ БЕРУТ ВАШИ ДАННЫЕ В КАЗАХСТАНЕ
+        </h2>
+
+        <div class="prose prose-invert max-w-none text-gray-300 text-base md:text-lg leading-relaxed space-y-6">
+          <p>Основные источники — утечки баз данных из банков, операторов связи и госсервисов (eGov, ЦОН), которые регулярно происходят из-за слабой защиты и человеческого фактора.</p>
+          <p>Часть информации покупается на даркнете (паспорт, ИИН, номер телефона, адрес, данные карт), а часть собирается через фишинговые сайты и вредоносные приложения, которые люди сами устанавливают.</p>
+          <p>Также активно используются открытые соцсети, объявления на OLX/Kolesa и старые слитые базы 2018–2023 годов, которые до сих пор продаются по 5–20 тысяч тенге.</p>
+          <p class="mt-4 font-semibold text-cyan-300">Как защититься от утечек: используйте уникальные пароли + менеджер паролей (например Bitwarden), включите 2FA везде, регулярно проверяйте свои данные на утечки через haveibeenpwned.com и не размещайте личную информацию в открытых источниках.</p>
+        </div>
+
+        <div class="mt-12 text-center">
+          <p class="text-xl font-bold text-red-400 uppercase tracking-wider animate-pulse">
+            Ваши данные — это их бизнес. Защищайтесь.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Новая секция: Дропперы в Казахстане -->
+    <section id="droppers" class="py-24 container mx-auto px-6">
+      <div class="glass p-10 md:p-16 rounded-3xl border-l-8 border-red-600 relative overflow-hidden shadow-2xl shadow-red-900/40 fade-in">
+        <div class="absolute inset-0 bg-gradient-to-br from-red-900/30 via-transparent to-transparent opacity-70 pointer-events-none"></div>
+
+        <div class="absolute top-6 right-6 opacity-20">
+          <i class="fas fa-user-secret text-8xl text-red-500 animate-pulse"></i>
+        </div>
+
+        <h2 class="text-3xl md:text-5xl font-black mb-10 uppercase tracking-tight text-center text-red-400">
+          ДРОППЕРЫ В КАЗАХСТАНЕ: КТО ОНИ И ЧТО ИМ ГРОЗИТ
+        </h2>
+
+        <div class="prose prose-invert max-w-none text-gray-300 text-base md:text-lg leading-relaxed space-y-6">
+          <p><strong>Дропперы</strong> — это люди, которые за небольшое вознаграждение (обычно 5–15% от суммы) предоставляют мошенникам свои банковские карты, счета, eGov или даже паспортные данные для вывода и обналичивания краденых денег.</p>
+
+          <p>В Казахстане типичный возраст дроппера — <strong>18–35 лет</strong> (чаще всего 20–28). Это студенты, безработные, молодые мамы в декрете, жители регионов или люди с низким доходом. Их заманивают объявлениями в Telegram, Instagram и TikTok: «Заработок 50–200 тыс. ₸ за 1–2 дня без вложений».</p>
+
+          <p>За что сажают и на сколько:</p>
+          <ul class="list-disc pl-6 space-y-3">
+            <li><strong>Ст. 218 УК РК</strong> — Легализация (отмывание) денег, добытых преступным путём → от <strong>3 до 7 лет лишения свободы</strong> (если сумма крупная — до 10 лет).</li>
+            <li><strong>Ст. 190 УК РК</strong> — Мошенничество (если дроппер осознаёт, что помогает красть) → от <strong>3 до 12 лет</strong> в зависимости от суммы.</li>
+            <li><strong>Ст. 217 УК РК</strong> — Создание и использование преступного сообщества → до <strong>15 лет</strong> (если дроппер в группе).</li>
+          </ul>
+
+          <p class="mt-6 font-bold text-red-300 text-xl">
+            Важно: даже если ты «просто дал карту другу», суд квалифицирует это как соучастие в тяжком преступлении. В 2025 году в Казахстане осудили более 1 200 дропперов.
+          </p>
+        </div>
+
+        <div class="mt-12 text-center">
+          <p class="text-xl font-bold text-red-400 uppercase tracking-wider animate-pulse">
+            «Лёгкие» деньги = реальный срок. Не становись дроппером.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="protect" class="py-32 container mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-black mb-16 uppercase italic text-center gradient-text">
+        8 правил, которые спасают миллионы
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">01</span>
+            <h4 class="text-xl font-black uppercase">Никому не говори код из SMS</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Код 1414 — это полный доступ к eGov. Мошенники за 2 минуты оформят кредиты и перепишут имущество.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">02</span>
+            <h4 class="text-xl font-black uppercase">Банки не присылают курьеров</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Просьба снять наличные и передать «для сохранности» = грабёж. Сразу 102.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">03</span>
+            <h4 class="text-xl font-black uppercase">Перезванивай сам</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Звонят из «банка» или «Горсети»? Сбрось и набери официальный номер с сайта или карты.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">04</span>
+            <h4 class="text-xl font-black uppercase">Не переходи по ссылкам из SMS</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Даже если написано «kaspi.kz» — это может быть kaspi1.kz или kaspi-bank.kz. Проверяй адрес вручную.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">05</span>
+            <h4 class="text-xl font-black uppercase">Включи 2FA везде</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Пароль украдут — без второго фактора не войдут. Kaspi, Halyk, почта, eGov — всё.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">06</span>
+            <h4 class="text-xl font-black uppercase">Виртуальная карта для интернета</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Создай карту с лимитом 5–10 тыс. ₸. Украдут данные — потеряешь максимум лимит.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">07</span>
+            <h4 class="text-xl font-black uppercase">Не открывай подозрительные файлы</h4>
+          </div>
+          <p class="text-gray-300 text-sm">Даже от «друга» в мессенджерах. Это может быть вирус, крадущий пароли и скриншоты.</p>
+        </div>
+
+        <div class="glass p-8 rounded-2xl fade-in border-l-4 border-red-600 hover:border-red-500 transition-colors">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="text-3xl font-black text-red-500">08</span>
+            <h4 class="text-xl font-black uppercase">Обновляй телефон и компьютер</h4>
+          </div>
+          <p class="text-gray-300 text-sm">90% взломов — через старые уязвимости. Автообновление закрывает большинство дыр.</p>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-xl font-bold text-red-400 uppercase tracking-wider animate-pulse">
+          Начни с первых 3 правил — уже спасёшь миллионы
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-16 border-t border-red-900/30 bg-gradient-to-b from-black/80 to-black">
+    <div class="container mx-auto px-6 text-center">
+      <div class="text-4xl md:text-5xl font-black gradient-text mb-6 tracking-tighter">
+        CYBERSAFE KZ
+      </div>
+      
+      <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
+        Мы помогаем казахстанцам защитить деньги и данные от мошенников. 
+        Не верьте звонкам и SMS — ваша безопасность в ваших руках.
+      </p>
+
+      <p class="text-gray-600 text-sm mt-6">
+        © 2026 CyberSafe KZ • Информационный проект по кибербезопасности<br>
+        <span class="text-red-400">Не передавайте коды из SMS. Не отдавайте деньги курьерам. Звоните 102.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
